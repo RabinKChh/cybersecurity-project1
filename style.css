@@ -1,0 +1,638 @@
+/* ========== Base Styles with Cyber Theme ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #0a0a14;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    line-height: 1.6;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========== Enhanced Animated Background ========== */
+.cyber-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.cyber-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(0, 198, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 114, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a14 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+/* Circuit Grid Animation */
+.circuit-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(90deg, rgba(0, 198, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(0, 198, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: circuitMove 25s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes circuitMove {
+    from { background-position: 0 0; }
+    to { background-position: 50px 50px; }
+}
+
+/* Matrix Rain Effect */
+.matrix-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.matrix-column, .matrix-char {
+    position: absolute;
+    color: #00ff41;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    text-shadow: 0 0 5px #00ff41;
+    animation: matrixFall linear infinite;
+}
+
+@keyframes matrixFall {
+    0% { transform: translateY(-100px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Floating Particles */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #00c6ff;
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    box-shadow: 0 0 6px #00c6ff;
+}
+
+@keyframes particleFloat {
+    0% { 
+        transform: translateY(100vh) translateX(0); 
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { 
+        transform: translateY(-10vh) translateX(100px); 
+        opacity: 0;
+    }
+}
+
+/* Security Icons Animation */
+.security-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.security-icon {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(0, 198, 255, 0.3);
+    animation: floatIcon 20s linear infinite;
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+@keyframes floatIcon {
+    0% { 
+        transform: translateY(100vh) rotate(0deg); 
+        opacity: 0;
+    }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { 
+        transform: translateY(-100px) rotate(360deg); 
+        opacity: 0;
+    }
+}
+
+/* ========== Main Container with Enhanced Cyber Border ========== */
+.container {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+.login-box, .register-box {
+    background: rgba(10, 10, 20, 0.95);
+    padding: 40px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 0 50px rgba(0, 198, 255, 0.4),
+        inset 0 0 50px rgba(0, 198, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    animation: boxGlow 4s ease-in-out infinite alternate;
+    width: 100%;
+    max-width: 700px;
+}
+
+@keyframes boxGlow {
+    0% { box-shadow: 0 0 30px rgba(0, 198, 255, 0.3), inset 0 0 30px rgba(0, 198, 255, 0.1); }
+    100% { box-shadow: 0 0 60px rgba(0, 198, 255, 0.5), inset 0 0 40px rgba(0, 198, 255, 0.2); }
+}
+
+
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-box::after, .register-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 98%, rgba(0, 198, 255, 0.2) 99%, transparent 100%) 0 0,
+        linear-gradient(0deg, transparent 98%, rgba(0, 198, 255, 0.2) 99%, transparent 100%) 0 0;
+    background-size: 25px 25px;
+    pointer-events: none;
+    animation: scanLines 2s linear infinite;
+}
+
+@keyframes scanLines {
+    0% { background-position: 0 0; }
+    100% { background-position: 25px 25px; }
+}
+
+/* ========== Enhanced Header ========== */
+h2 {
+    color: #00c6ff;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 28px;
+    text-shadow: 0 0 20px rgba(0, 198, 255, 0.8);
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0% { text-shadow: 0 0 20px rgba(0, 198, 255, 0.8); }
+    50% { text-shadow: 0 0 30px rgba(0, 198, 255, 1), 0 0 40px rgba(0, 198, 255, 0.5); }
+    100% { text-shadow: 0 0 20px rgba(0, 198, 255, 0.8); }
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00c6ff, #00ff41, #00c6ff, transparent);
+    animation: headerLine 4s ease infinite;
+    border-radius: 2px;
+}
+
+@keyframes headerLine {
+    0% { width: 80px; opacity: 0; }
+    50% { width: 150px; opacity: 1; }
+    100% { width: 80px; opacity: 0; }
+}
+
+/* ========== Enhanced Form Elements ========== */
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.2s; }
+.form-group:nth-child(2) { animation-delay: 0.4s; }
+.form-group:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(236, 226, 226, 0.6);
+    border: 2px solid rgba(0, 198, 255, 0.3);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.4s ease;
+    font-family: 'Courier New', monospace;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #00c6ff;
+    box-shadow: 
+        0 0 20px rgba(0, 198, 255, 0.4),
+        inset 0 0 20px rgba(0, 198, 255, 0.1);
+    outline: none;
+    background: rgba(0, 0, 0, 0.8);
+    animation: inputPulse 2s infinite;
+    transform: scale(1.02);
+}
+
+@keyframes inputPulse {
+    0% { box-shadow: 0 0 10px rgba(0, 198, 255, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(0, 198, 255, 0.6); }
+    100% { box-shadow: 0 0 10px rgba(0, 198, 255, 0.4); }
+}
+
+/* Enhanced Password Strength Meter */
+.strength-container {
+    margin-top: 15px;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.strength-bar {
+    height: 8px;
+    background: rgba(34, 34, 34, 0.8);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    position: relative;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #00ff41);
+    transition: all 0.5s ease;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.strength-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.4) 50%, 
+        transparent 100%);
+    animation: strengthShine 2s linear infinite;
+}
+
+@keyframes strengthShine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+.password-strength {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.requirements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.requirement.met {
+    background: rgba(0, 255, 65, 0.2);
+    color: #00ff41;
+}
+
+.requirement-icon {
+    font-size: 10px;
+}
+
+/* ========== Enhanced Submit Button ========== */
+button {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff, #00ff41);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    animation: buttonGlow 3s ease-in-out infinite alternate;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@keyframes buttonGlow {
+    0% { 
+        background-position: 0% 50%;
+        box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+    }
+    100% { 
+        background-position: 100% 50%;
+        box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+    }
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.4), 
+        transparent);
+    transition: all 0.6s ease;
+    z-index: -1;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 198, 255, 0.6);
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========== Additional Styles ========== */
+.register-link, .auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    color: #bbb;
+}
+
+.register-link a, .auth-switch a {
+    color: #00c6ff;
+    text-decoration: none;
+    text-shadow: 0 0 5px rgba(0, 198, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.register-link a:hover, .auth-switch a:hover {
+    color: #00ff41;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8);
+}
+
+.security-policy {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+    border: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+.security-policy h4 {
+    color: #00ff41;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.security-policy ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.security-policy li {
+    font-size: 12px;
+    color: #ccc;
+    padding: 5px;
+    background: rgba(0, 198, 255, 0.1);
+    border-radius: 3px;
+}
+
+.error, .success {
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.error {
+    background: rgba(255, 0, 128, 0.2);
+    border: 1px solid #ff0080;
+    color: #ff0080;
+}
+
+.success {
+    background: rgba(0, 255, 65, 0.2);
+    border: 1px solid #00ff41;
+    color: #00ff41;
+}
+
+.validation-message {
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.validation-message.valid {
+    color: #00ff41;
+}
+
+.validation-message.invalid {
+    color: #ff0080;
+}
+
+.recaptcha-container, .g-recaptcha {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 600px) {
+    .login-box, .register-box {
+        padding: 30px 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+    
+    .requirements {
+        grid-template-columns: 1fr;
+    }
+    
+    .security-policy ul {
+        grid-template-columns: 1fr;
+    }
+}
+.input-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 45px 12px 15px; /* space for eye icon on right */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #0e1a24;
+  color: #00f5d4;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+
+/* ===== Shared Input and Form Styling ===== */
+.input-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #00c6ff;
+  background-color: #121a24;
+  color: #00ffe5;
+  box-sizing: border-box;
+}
+
+/* ===== Toggle Eye Icon for Both Pages ===== */
+.login-box .field-icon{
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #00c6ff;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+.register-box .field-icon {
+  position: absolute;
+  right: 15px;
+  top: 10%; /* Vertically center */
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #00c6ff;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+/* Parent wrapper must be relatively positioned */
+.password-container {
+  position: relative;
+}
+
+
+/* Optional: Icon hover effect */
+.field-icon:hover {
+  color: #00ffd5;
+}
+
+
+
+
+
